@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TSUKII - KAWAII WEB MAKER</title>
   <link rel="icon" type="image/png" href="web.png">
+  <!-- Supabase JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <style>
     html {
@@ -432,7 +434,13 @@
     </div>
   </div>
 
-  <script>
+<script>
+    // 1. Inisialisasi Supabase
+    const SUPABASE_URL = 'https://PROJECT_ID_KAMU.supabase.co';
+    const SUPABASE_ANON_KEY = 'ANON_KEY_PUBLIC_KAMU';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // 2. Script Kalender Otomatis
     const today = new Date();
     const options = { month: 'long', year: 'numeric' };
     const currentMonthYear = today.toLocaleDateString('id-ID', options);
@@ -442,31 +450,72 @@
       <p style="margin-top: 4px; font-size: 11px; color: #666;">📅 Today: ${today.getDate()} ${currentMonthYear}</p>
     `;
 
-    function submitComment(e) {
+    // 3. Muat komentar dari Supabase saat halaman dibuka
+    document.addEventListener("DOMContentLoaded", function() {
+      fetchComments();
+    });
+
+    async function fetchComments() {
+      const list = document.getElementById('comments-list');
+      list.innerHTML = ''; // bersihkan list
+
+      const { data, error } = await supabaseClient
+        .from('comments')
+        .select('name, rating, message, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error("Gagal mengambil komentar:", error);
+        return;
+      }
+
+      data.forEach(comment => {
+        const commentBox = createCommentElement(comment.name, comment.rating, comment.message);
+        list.appendChild(commentBox);
+      });
+    }
+
+    function createCommentElement(name, rating, message) {
+      const div = document.createElement('div');
+      div.style.cssText = "background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid var(--soft-blue); font-size: 12px;";
+      div.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <b style="color: var(--primary-blue);">${escapeHtml(name)}</b>
+          <span style="font-size: 10px;">${escapeHtml(rating)}</span>
+        </div>
+        <p style="margin: 0; color: var(--dark-text); font-size: 11px;">${escapeHtml(message)}</p>
+      `;
+      return div;
+    }
+
+    // Ampuh cegah XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+
+    // 4. Kirim komentar baru ke Supabase
+    async function submitComment(e) {
       e.preventDefault();
       
       const name = document.getElementById('c-name').value;
+      const email = document.getElementById('c-email').value;
       const rating = document.getElementById('c-rating').value;
       const message = document.getElementById('c-message').value;
 
-      // Membuat elemen kotak komentar baru
-      const newComment = document.createElement('div');
-      newComment.style.cssText = "background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid var(--soft-blue); font-size: 12px;";
-      newComment.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-          <b style="color: var(--primary-blue);">${name}</b>
-          <span style="font-size: 10px;">${rating}</span>
-        </div>
-        <p style="margin: 0; color: var(--dark-text); font-size: 11px;">${message}</p>
-      `;
+      const { error } = await supabaseClient
+        .from('comments')
+        .insert([{ name, email, rating, message }]);
 
-      // Menambahkan ke atas daftar komentar
-      const list = document.getElementById('comments-list');
-      list.insertBefore(newComment, list.firstChild);
-
-      // Reset Form
-      document.getElementById('comment-form').reset();
-      alert("Terima kasih! Komentar kamu berhasil dikirim ✨");
+      if (error) {
+        alert("Gagal mengirim komentar. Coba lagi nanti ya!");
+        console.error(error);
+      } else {
+        document.getElementById('comment-form').reset();
+        alert("Terima kasih! Komentar kamu berhasil dikirim ✨");
+        fetchComments(); // Reload komentar terbaru
+      }
     }
   </script>
   
