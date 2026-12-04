@@ -4,7 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TSUKII - KAWAII WEB MAKER</title>
+  
   <style>
+    /* Daftarkan Font Kustom */
+    @font-face {
+      font-family: 'MatchaSquishy';
+      src: url('Matcha Squishy.otf') format('truetype');
+    }
+
     :root {
       --primary-blue: #619DC6;
       --soft-blue: #A6C8E2;
@@ -49,13 +56,15 @@
     }
 
     header h1 {
-      font-size: 26px;
+      font-family: 'MatchaSquishy', sans-serif;
+      font-size: 32px;
       letter-spacing: 1px;
       margin-bottom: 6px;
     }
 
     header p {
-      font-size: 15px;
+      font-family: 'MatchaSquishy', sans-serif;
+      font-size: 18px;
       opacity: 0.95;
     }
 
@@ -108,29 +117,20 @@
       object-fit: cover;
     }
 
-.gif-group {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 10px;
-}
-
-.gif-group img {
-  max-width: 100px; /* Atur batas lebar GIF agar seragam */
-  height: auto;
-}
-
-    .gif-placeholder {
-      flex: 1;
-      height: 50px;
-      background-color: var(--peach-accent);
-      border-radius: 6px;
+    /* Styling GIF Banner (Blinkies) */
+    .gif-group {
       display: flex;
+      flex-direction: column; /* Menyusun GIF ke bawah di dalam box agar muat di kolom 240px */
+      gap: 6px;
       align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .gif-group img {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      display: block;
     }
 
     /* Menu Navigasi Kiri */
@@ -181,7 +181,7 @@
       margin-top: 5px;
     }
 
-    /* Counter Visitor */
+    /* Visitor Counter */
     .visitor-count {
       text-align: center;
       font-size: 18px;
@@ -217,45 +217,14 @@
 
   <div class="website-container">
 
-<style>
-  /* 1. Daftarkan Font */
-  @font-face {
-    font-family: 'MatchaSquishy';
-    src: url('Matcha Squishy.otf') format('truetype');
-  }
-
-  /* 2. Terapkan Font ke Header */
-  header {
-    background-color: var(--primary-blue);
-    color: #ffffff;
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 20px;
-    border: 3px solid var(--soft-blue);
-  }
-
-  header h1 {
-    font-family: 'MatchaSquishy', sans-serif;
-    font-size: 32px;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-  }
-
-  header p {
-    font-family: 'MatchaSquishy', sans-serif;
-    font-size: 18px;
-    opacity: 0.95;
-  }
-</style>
-
-<!-- Bagian HTML Header -->
-<header>
-  <h1>TSUKII - LOVE SNORLAX /ᐠ - ˕ -マ</h1>
-  <p>
-    Welcome to my online portfolio!<br>
-    I'm Tsukii, a creator of kawaii websites!</p>
-</header>
+    <!-- Header Banner -->
+    <header>
+      <h1>TSUKII - LOVE SNORLAX /ᐠ - ˕ -マ</h1>
+      <p>
+        Welcome to my online portfolio!<br>
+        I'm Tsukii, a creator of kawaii websites!
+      </p>
+    </header>
 
     <!-- Main Layout 3 Kolom -->
     <div class="layout-grid">
@@ -263,17 +232,17 @@
       <!-- ================= KOLOM KIRI ================= -->
       <div class="col-left">
         
-        <!-- Foto & GIF -->
+        <!-- Foto & GIF Box -->
         <div class="box">
           <div class="photo-frame">
-            <!-- Ganti src dengan link foto kamu -->
             <span>FOTO AKU</span>
           </div>
-<div class="gif-group">
-  <img src="1g.gif" alt="GIF 1">
-  <img src="2g.gif" alt="GIF 2">
-  <img src="3g.gif" alt="GIF 3">
-</div>
+          <div class="gif-group">
+            <img src="1g.gif" alt="GIF 1">
+            <img src="2g.gif" alt="GIF 2">
+            <img src="3g.gif" alt="GIF 3">
+          </div>
+        </div> <!-- Penutup box foto & GIF -->
 
         <!-- Site Guide / Navigasi -->
         <div class="box">
@@ -289,7 +258,7 @@
         <div class="box audio-box">
           <div class="box-title">Music</div>
           <p style="font-size: 11px;">Click here to play music! ⋆˚࿔ ♫ ⋆˚࿔</p>
-          <audio controls autoplay loop>
+          <audio controls loop>
             <source src="lofi.mp3" type="audio/mpeg">
             Your browser does not support audio.
           </audio>
@@ -350,33 +319,19 @@
 
         <!-- Visitor Counter -->
         <div class="box">
-        <!-- Visitor Counter Imut -->
-        <div class="visitor-count" style="text-align: center; padding: 10px 0;">
-        <img src="https://count.getloli.com/@qizuua?theme=normal-1&padding=5&offset=0&align=center&scale=1.0&pixelated=1&darkmode=auto" alt="Visitor Counter" style="max-width: 100%;">
+          <div class="box-title">Visitor</div>
+          <div class="visitor-count" style="text-align: center; padding: 5px 0;">
+            <img src="https://count.getloli.com/@qizuua?theme=normal-1&padding=5&offset=0&align=center&scale=1.0&pixelated=1&darkmode=auto" alt="Visitor Counter" style="max-width: 100%;">
           </div>
         </div>
 
-<!-- Kalender Tahunan Otomatis -->
-<div class="box">
-  <div class="box-title">Date</div>
-  <div class="calendar-mock" id="auto-calendar">
-    <!-- Isi kalender akan muncul otomatis lewat script di bawah -->
-  </div>
-</div>
+        <!-- Kalender Tahunan Otomatis -->
+        <div class="box">
+          <div class="box-title">Date</div>
+          <div class="calendar-mock" id="auto-calendar"></div>
+        </div>
 
-<script>
-  // Script untuk mengambil bulan & tahun saat ini secara otomatis
-  const today = new Date();
-  const options = { month: 'long', year: 'numeric' };
-  const currentMonthYear = today.toLocaleDateString('id-ID', options);
-
-  document.getElementById('auto-calendar').innerHTML = `
-    <b>${currentMonthYear}</b>
-    <p style="margin-top: 4px; font-size: 11px; color: #666;">📅 Today: ${today.getDate()} ${currentMonthYear}</p>
-  `;
-</script>
-
-<!-- Hiasan/Icons (Foto Header) -->
+        <!-- Hiasan/Icons -->
         <div class="box" style="padding: 0; overflow: hidden; border-radius: 10px;">
           <img src="nama-foto-kamu.png" alt="Header Icon" style="width: 100%; display: block;">
         </div>
@@ -385,6 +340,18 @@
 
     </div>
   </div>
+
+  <script>
+    // Script kalender
+    const today = new Date();
+    const options = { month: 'long', year: 'numeric' };
+    const currentMonthYear = today.toLocaleDateString('id-ID', options);
+
+    document.getElementById('auto-calendar').innerHTML = `
+      <b>${currentMonthYear}</b>
+      <p style="margin-top: 4px; font-size: 11px; color: #666;">📅 Today: ${today.getDate()} ${currentMonthYear}</p>
+    `;
+  </script>
 
 </body>
 </html>
