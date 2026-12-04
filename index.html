@@ -194,12 +194,15 @@
       animation: slideLeft 9s infinite;
     }
 
-    .slider-track img {
-      width: 33.333% !important;
-      height: 100% !important;
-      object-fit: cover;
-      flex-shrink: 0 !important;
-    }
+.slider-track img {
+  width: 33.333% !important;
+  height: 100% !important;
+  object-fit: contain; /* Ganti dari cover ke contain agar foto tidak dipaksa melar */
+  background-color: #ffffff; /* Warna background jika foto tidak memenuhi kotak */
+  image-rendering: pixelated; /* Menjaga foto piksel/aset kecil tetap tajam tanpa blur */
+  image-rendering: crisp-edges;
+  flex-shrink: 0 !important;
+}
 
     @keyframes slideLeft {
       0%   { transform: translateX(0); }
