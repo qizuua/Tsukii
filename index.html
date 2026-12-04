@@ -424,11 +424,12 @@
 
   <script>
     // 1. Inisialisasi Supabase (Menggunakan sintaks global window yang aman)
+// Ganti nilai SUPABASE_ANON_KEY dengan Publishable Key baru kamu
     const SUPABASE_URL = 'https://mjkgspeknwourpmgstku.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1qa2dzcGVrbndvdXJwbWdzdGt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTQwNjYsImV4cCI6MjExMTk3MDA2Nn0.HzXpC9gX2Fn1WgESXU6jQ9t6vSDusTimlhhSqcniuRI';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Wn6-84l2IYw-3v72PKEM8A_cCdVN_1o'; // Paste key lengkap di sini
     
     const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
+    
     // 2. Script Kalender Otomatis
     const today = new Date();
     const options = { month: 'long', year: 'numeric' };
