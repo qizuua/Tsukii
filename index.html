@@ -108,12 +108,17 @@
       object-fit: cover;
     }
 
-    .gif-group {
-      display: flex;
-      gap: 6px;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
+.gif-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.gif-group img {
+  max-width: 100px; /* Atur batas lebar GIF agar seragam */
+  height: auto;
+}
 
     .gif-placeholder {
       flex: 1;
@@ -264,12 +269,11 @@
             <!-- Ganti src dengan link foto kamu -->
             <span>FOTO AKU</span>
           </div>
-          <div class="gif-group">
-            <div class="gif-placeholder">GIF 1</div>
-            <div class="gif-placeholder">GIF 2</div>
-            <div class="gif-placeholder">GIF 3</div>
-          </div>
-        </div>
+<div class="gif-group">
+  <img src="stiker1.gif" alt="GIF 1">
+  <img src="stiker2.gif" alt="GIF 2">
+  <img src="stiker3.gif" alt="GIF 3">
+</div>
 
         <!-- Site Guide / Navigasi -->
         <div class="box">
@@ -348,7 +352,7 @@
         <div class="box">
         <!-- Visitor Counter Imut -->
         <div class="visitor-count" style="text-align: center; padding: 10px 0;">
-        <img src="https://count.getloli.com/get/@qizuua-github-io?theme=asoul" alt="Visitor Counter" style="max-width: 100%;">
+        <img src="https://count.getloli.com/@qizuua?theme=normal-1&padding=5&offset=0&align=center&scale=1.0&pixelated=1&darkmode=auto" alt="Visitor Counter" style="max-width: 100%;">
           </div>
         </div>
 
