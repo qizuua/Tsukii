@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TSUKII - LOVE SNORLAX</title>
+  <title>TSUKII - KAWAII WEB MAKER</title>
   <style>
     :root {
       --primary-blue: #619DC6;
@@ -214,8 +214,11 @@
 
     <!-- Header Banner -->
     <header>
-      <h1>TSUKII - LOVE SNORLAX-マ</h1>
-      <p>Selamat datang di Portfolio ku!</p>
+      <h1>TSUKII - LOVE SNORLAX</h1>
+      <p>
+        Welcome to my online portfolio!<br>
+        I'm Tsukii, a creator of kawaii websites!
+      </p>
     </header>
 
     <!-- Main Layout 3 Kolom -->
@@ -241,16 +244,16 @@
         <div class="box">
           <div class="box-title">Site Guide</div>
           <ul class="nav-menu">
-            <li><a href="#about">About</a></li>
-            <li><a href="#testimony">Testimony</a></li>
-            <li><a href="#socials">Other Social Media</a></li>
+            <li><a href="#about">⭐ About</a></li>
+            <li><a href="#testimony">🎐 Testimony</a></li>
+            <li><a href="#socials">✨ Other Social Media</a></li>
           </ul>
         </div>
 
         <!-- Music Player -->
         <div class="box audio-box">
           <div class="box-title">Musik</div>
-          <p style="font-size: 11px;">Musik yang bisa di play ♪</p>
+          <p style="font-size: 11px;">Click here to play music! ⋆˚࿔♫⋆˚࿔</p>
           <audio controls>
             <source src="musik.mp3" type="audio/mpeg">
             Browser kamu tidak mendukung audio.
@@ -295,7 +298,8 @@
         <div class="box" id="about">
           <div class="box-title">About</div>
           <p style="font-size: 12px; line-height: 1.5; margin-bottom: 8px;">
-            Halo! Aku Tsukii. Senang bertemu dengamu di sini! 
+            Hi, my name is Tsukii. I’m a beginner who creates cute websites as a hobby.<br>
+            You can check out the websites I’ve made in my portfolio slideshow! 
           </p>
           <div style="text-align: center; font-size: 20px;">🌸 ✨ 🐻</div>
         </div>
@@ -305,7 +309,7 @@
           <div class="box-title">Social Media</div>
           <ul class="nav-menu">
             <li><a href="#" target="_blank">Instagram ↗</a></li>
-            <li><a href="#" target="_blank">Twitter / X ↗</a></li>
+            <li><a href="#" target="_blank">Telegram / X ↗</a></li>
             <li><a href="#" target="_blank">TikTok ↗</a></li>
           </ul>
         </div>
@@ -313,22 +317,35 @@
         <!-- Visitor Counter -->
         <div class="box">
           <div class="box-title">Visitor Count</div>
-          <p style="font-size: 11px;">Kamu adalah pengunjung ke..</p>
-          <div class="visitor-count">001,429</div>
-        </div>
-
-        <!-- Kalender Tahunan -->
-        <div class="box">
-          <div class="box-title">Kalender</div>
-          <div class="calendar-mock">
-            <b>Desember 2026</b>
-            <p style="margin-top: 4px; font-size: 11px; color: #666;">📅 Kalender Tahunan</p>
+          <p style="font-size: 11px;">You are visitor number...</p>
+        <div class="visitor-count" style="text-align: center;">
+          <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fqizuua.github.io&count_bg=%23619DC6&title_bg=%23A6C8E2&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false"/>
           </div>
         </div>
 
-        <!-- Hiasan/Icons -->
-        <div class="box" style="text-align: center; font-size: 18px;">
-          ⭐ 🎐 🧸 ☁️ ✨
+<!-- Kalender Tahunan Otomatis -->
+<div class="box">
+  <div class="box-title">Kalender</div>
+  <div class="calendar-mock" id="auto-calendar">
+    <!-- Isi kalender akan muncul otomatis lewat script di bawah -->
+  </div>
+</div>
+
+<script>
+  // Script untuk mengambil bulan & tahun saat ini secara otomatis
+  const today = new Date();
+  const options = { month: 'long', year: 'numeric' };
+  const currentMonthYear = today.toLocaleDateString('id-ID', options);
+
+  document.getElementById('auto-calendar').innerHTML = `
+    <b>${currentMonthYear}</b>
+    <p style="margin-top: 4px; font-size: 11px; color: #666;">📅 Today: ${today.getDate()} ${currentMonthYear}</p>
+  `;
+</script>
+
+<!-- Hiasan/Icons (Foto Header) -->
+        <div class="box" style="padding: 0; overflow: hidden; border-radius: 10px;">
+          <img src="nama-foto-kamu.png" alt="Header Icon" style="width: 100%; display: block;">
         </div>
 
       </div>
