@@ -176,32 +176,30 @@
     }
 
     /* ================= CSS SLIDER FOTOKU (DIKELUARKAN DARI MEDIA QUERY) ================= */
+/* Container Utama (Garis Kotak Slider) */
     .slider-container {
       position: relative;
       width: 100%;
-      height: 250px;
+      aspect-ratio: 750 / 300; /* <--- Ini rahasianya! Menyesuaikan rasio foto 750x300px */
+      height: auto; /* Biarkan tinggi menyesuaikan otomatis */
       border-radius: 8px;
-      overflow: hidden; /* Sembunyikan foto ke-2 dan ke-3 */
+      overflow: hidden;
       border: 2px dashed var(--primary-blue);
-      background-color: #ffffff;
+      background-color: transparent;
       margin-top: 5px;
     }
 
-.slider-track {
+    .slider-track {
       display: flex !important;
       width: 300% !important;
       height: 100%;
-      /* Total waktu 30 detik (10 detik per foto) */
       animation: slideLeft 30s infinite;
     }
 
     .slider-track img {
       width: 33.333% !important;
       height: 100% !important;
-      object-fit: contain;
-      background-color: #ffffff;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+      object-fit: cover; /* Foto memenuhi kotak secara pas dan presisi */
       flex-shrink: 0 !important;
     }
 
