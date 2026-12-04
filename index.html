@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Snorly</title>
+  <style>
+    body {
+      background-color: #e0f2fe;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 3px solid #B5E0FD;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    header {
+      background: #04619F;
+      border: 2px solid #057CCC;
+      border-radius: 10px;
+      text-align: center;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    header h1 {
+      color: #9BB2EE;
+      margin: 0;
+    }
+    nav {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    nav a {
+      color: #3b82f6;
+      margin: 0 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .main-layout {
+      display: flex;
+      gap: 15px;
+    }
+    .sidebar {
+      width: 35%;
+    }
+    .content {
+      width: 65%;
+    }
+    .box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 15px;
+    }
+    .box-title {
+      background: #fde047;
+      color: #854d0e;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    img.profile {
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Snorly 🎐</h1>
+      <p>Selamat datang di portfolio ku!</p>
+    </header>
+
+    <nav>
+      <a href="#">Homepage</a> | 
+      <a href="#">About</a> | 
+      <a href="#">Testimony</a> | 
+      <a href="#">Links</a>
+    </nav>
+
+    <div class="main-layout">
+      <!-- Kolom Kiri / Sidebar -->
+      <div class="sidebar">
+        <div class="box">
+          <img src="https://placekitten.com/200/200" alt="Foto" class="profile">
+          <div class="box-title">Featured Image</div>
+          <p>Web yang berhasil dibuat hari ini! (ゝω・✿)</p>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Update Log</div>
+          <ul>
+            <li><b>04/12/2026:</b> Website selesai dibuat!</li>
+            <li><b>03/12/2026:</b> Menambahkan foto baru</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan / Konten Utama -->
+      <div class="content">
+        <div class="box">
+          <div class="box-title">Welcome!</div>
+          <p>Ini adalah website buatan sendiri untuk memajang koleksi dan catatan harian aku, si Snorly pecinta Snorlax!.</p>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Who am I?</div>
+          <p>Halo! Aku Snorly, atau biasa dipanggil Tsukii. Aku suka membuat hal-hal imut dan berbagi hobi di internet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
