@@ -212,14 +212,45 @@
 
   <div class="website-container">
 
-    <!-- Header Banner -->
-    <header>
-      <h1>TSUKII - LOVE SNORLAX /ᐠ - ˕ -マ</h1>
-      <p>
-        Welcome to my online portfolio!<br>
-        I'm Tsukii, a creator of kawaii websites!
-      </p>
-    </header>
+<style>
+  /* 1. Daftarkan Font */
+  @font-face {
+    font-family: 'MatchaSquishy';
+    src: url('Matcha Squishy.otf') format('truetype');
+  }
+
+  /* 2. Terapkan Font ke Header */
+  header {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 3px solid var(--soft-blue);
+  }
+
+  header h1 {
+    font-family: 'MatchaSquishy', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-family: 'MatchaSquishy', sans-serif;
+    font-size: 18px;
+    opacity: 0.95;
+  }
+</style>
+
+<!-- Bagian HTML Header -->
+<header>
+  <h1>TSUKII - LOVE SNORLAX /ᐠ - ˕ -マ</h1>
+  <p>
+    Welcome to my online portfolio!<br>
+    I'm Tsukii, a creator of kawaii websites!</p>
+</header>
 
     <!-- Main Layout 3 Kolom -->
     <div class="layout-grid">
@@ -245,15 +276,15 @@
           <div class="box-title">Site Guide</div>
           <ul class="nav-menu">
             <li><a href="#about">⭐ About</a></li>
-            <li><a href="#testimony">🎐 Testimony</a></li>
+            <li><a href="#testimony">🎐 Testimonials</a></li>
             <li><a href="#socials">✨ Other Social Media</a></li>
           </ul>
         </div>
 
         <!-- Music Player -->
         <div class="box audio-box">
-          <div class="box-title">Musik</div>
-          <p style="font-size: 11px;">Click here to play music! ⋆˚࿔♫⋆˚࿔</p>
+          <div class="box-title">Music</div>
+          <p style="font-size: 11px;">Click here to play music! ⋆˚࿔ ♫ ⋆˚࿔</p>
           <audio controls>
             <source src="musik.mp3" type="audio/mpeg">
             Browser kamu tidak mendukung audio.
@@ -283,7 +314,7 @@
 
         <!-- Slide Testimoni -->
         <div class="box" id="testimony">
-          <div class="box-title">Testimoni</div>
+          <div class="box-title">Testimonials</div>
           <div class="slide-box">
             <span>[ Slide Testimoni ]</span>
           </div>
@@ -324,7 +355,7 @@
 
 <!-- Kalender Tahunan Otomatis -->
 <div class="box">
-  <div class="box-title">Kalender</div>
+  <div class="box-title">Date</div>
   <div class="calendar-mock" id="auto-calendar">
     <!-- Isi kalender akan muncul otomatis lewat script di bawah -->
   </div>
