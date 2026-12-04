@@ -341,10 +341,51 @@
           </div>
         </div>
 
+<!-- Kolom Komentar / Guestbook -->
         <div class="box" id="testimony">
-          <div class="box-title">Testimonials</div>
-          <div class="slide-box">
-            <span>[ Slide Testimoni ]</span>
+          <div class="box-title">Leave a Comment</div>
+          
+          <!-- Form Input Komentar -->
+          <form id="comment-form" onsubmit="submitComment(event)" style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px dashed var(--primary-blue); margin-bottom: 15px;">
+            <div style="margin-bottom: 8px;">
+              <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Nama / Nickname:</label>
+              <input type="text" id="c-name" required placeholder="Nama kamu..." style="width: 100%; padding: 6px; border: 1px solid var(--soft-blue); border-radius: 4px; font-size: 12px; box-sizing: border-box; margin-top: 3px;">
+            </div>
+
+            <div style="margin-bottom: 8px;">
+              <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Email (Privat & Tidak Dipublikasi):</label>
+              <input type="email" id="c-email" required placeholder="email@domain.com" style="width: 100%; padding: 6px; border: 1px solid var(--soft-blue); border-radius: 4px; font-size: 12px; box-sizing: border-box; margin-top: 3px;">
+            </div>
+
+            <div style="margin-bottom: 8px;">
+              <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Rating:</label>
+              <select id="c-rating" style="width: 100%; padding: 6px; border: 1px solid var(--soft-blue); border-radius: 4px; font-size: 12px; box-sizing: border-box; margin-top: 3px; background: white;">
+                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (Sangat Suka!)</option>
+                <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (Bagus!)</option>
+                <option value="⭐⭐⭐">⭐⭐⭐ (Cukup)</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Kritik & Saran / Komen:</label>
+              <textarea id="c-message" required rows="3" placeholder="Tulis kritik, saran, atau kesan kamu di sini..." style="width: 100%; padding: 6px; border: 1px solid var(--soft-blue); border-radius: 4px; font-size: 12px; box-sizing: border-box; margin-top: 3px; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" style="width: 100%; background-color: var(--primary-blue); color: white; border: none; padding: 8px; border-radius: 6px; font-family: 'MatchaSquishy', sans-serif; font-size: 14px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.backgroundColor='#F4BAA3'" onmouseout="this.style.backgroundColor='#619DC6'">
+              Kirim Komentar ✨
+            </button>
+          </form>
+
+          <!-- Tempat Komentar Yang Berhasil Dikirung Tampil di Sini -->
+          <div id="comments-list" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+            <!-- Komentar Bawaan / Contoh -->
+            <div style="background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid var(--soft-blue); font-size: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <b style="color: var(--primary-blue);">Snorlax Fan 🐻</b>
+                <span style="font-size: 10px;">⭐⭐⭐⭐⭐</span>
+              </div>
+              <p style="margin: 0; color: var(--dark-text); font-size: 11px;">Webnya lucu banget! Warna pastelnya pas dan musiknya enak didengar 💖</p>
+            </div>
           </div>
         </div>
 
@@ -400,7 +441,34 @@
       <b>${currentMonthYear}</b>
       <p style="margin-top: 4px; font-size: 11px; color: #666;">📅 Today: ${today.getDate()} ${currentMonthYear}</p>
     `;
-  </script>
 
+    function submitComment(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('c-name').value;
+      const rating = document.getElementById('c-rating').value;
+      const message = document.getElementById('c-message').value;
+
+      // Membuat elemen kotak komentar baru
+      const newComment = document.createElement('div');
+      newComment.style.cssText = "background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid var(--soft-blue); font-size: 12px;";
+      newComment.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <b style="color: var(--primary-blue);">${name}</b>
+          <span style="font-size: 10px;">${rating}</span>
+        </div>
+        <p style="margin: 0; color: var(--dark-text); font-size: 11px;">${message}</p>
+      `;
+
+      // Menambahkan ke atas daftar komentar
+      const list = document.getElementById('comments-list');
+      list.insertBefore(newComment, list.firstChild);
+
+      // Reset Form
+      document.getElementById('comment-form').reset();
+      alert("Terima kasih! Komentar kamu berhasil dikirim ✨");
+    }
+  </script>
+  
 </body>
 </html>
