@@ -187,31 +187,33 @@
       margin-top: 5px;
     }
 
-    .slider-track {
+.slider-track {
       display: flex !important;
-      width: 300% !important; /* Lebar 3x lipat menyamping */
+      width: 300% !important;
       height: 100%;
-      animation: slideLeft 9s infinite;
+      /* Total waktu 30 detik (10 detik per foto) */
+      animation: slideLeft 30s infinite;
     }
 
-.slider-track img {
-  width: 33.333% !important;
-  height: 100% !important;
-  object-fit: contain; /* Ganti dari cover ke contain agar foto tidak dipaksa melar */
-  background-color: #ffffff; /* Warna background jika foto tidak memenuhi kotak */
-  image-rendering: pixelated; /* Menjaga foto piksel/aset kecil tetap tajam tanpa blur */
-  image-rendering: crisp-edges;
-  flex-shrink: 0 !important;
-}
+    .slider-track img {
+      width: 33.333% !important;
+      height: 100% !important;
+      object-fit: contain;
+      background-color: #ffffff;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0 !important;
+    }
 
+    /* Pembagian animasi: foto 1, 2, dan 3 masing-masing diam ~10 detik */
     @keyframes slideLeft {
       0%   { transform: translateX(0); }
-      28%  { transform: translateX(0); }
-      33%  { transform: translateX(-33.333%); }
-      61%  { transform: translateX(-33.333%); }
-      66%  { transform: translateX(-66.666%); }
-      94%  { transform: translateX(-66.666%); }
-      100% { transform: translateX(0); }
+      30%  { transform: translateX(0); }         /* Foto 1 diam selama 9-10 detik */
+      33.33% { transform: translateX(-33.333%); } /* Geser mulus ke Foto 2 */
+      63.33% { transform: translateX(-33.333%); } /* Foto 2 diam selama 9-10 detik */
+      66.66% { transform: translateX(-66.666%); } /* Geser mulus ke Foto 3 */
+      96.66% { transform: translateX(-66.666%); } /* Foto 3 diam selama 9-10 detik */
+      100% { transform: translateX(0); }         /* Kembali ke Foto 1 */
     }
 
     /* Visitor Counter */
