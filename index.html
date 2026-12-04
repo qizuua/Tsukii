@@ -20,6 +20,7 @@
       --dark-text: #2c3e50;
     }
 
+    /* Perbaikan selektor bintang (*) */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -96,24 +97,24 @@
     }
 
     /* Profil & Foto Kiri */
-.photo-frame {
-  width: 100%;
-  height: auto; /* Otomatis menyesuaikan tinggi foto */
-  border-radius: 8px;
-  margin-bottom: 10px;
-  overflow: hidden;
-}
+    .photo-frame {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
 
-.photo-frame img {
-  width: 100%;
-  height: auto; /* Mengikuti rasio asli foto */
-  display: block;
-}
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
     /* Styling GIF Banner (Blinkies) */
     .gif-group {
       display: flex;
-      flex-direction: column; /* Menyusun GIF ke bawah di dalam box agar muat di kolom 240px */
+      flex-direction: column;
       gap: 6px;
       align-items: center;
       margin-top: 10px;
@@ -160,7 +161,7 @@
       margin-top: 5px;
     }
 
-    /* Slider / Content Tengah */
+    /* Content Tengah (Slide Box Biasa) */
     .slide-box {
       height: 160px;
       background-color: #ffffff;
@@ -172,6 +173,42 @@
       font-weight: bold;
       color: var(--primary-blue);
       margin-top: 5px;
+    }
+
+    /* ================= CSS SLIDER FOTOKU (DIKELUARKAN DARI MEDIA QUERY) ================= */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      border-radius: 8px;
+      overflow: hidden; /* Sembunyikan foto ke-2 dan ke-3 */
+      border: 2px dashed var(--primary-blue);
+      background-color: #ffffff;
+      margin-top: 5px;
+    }
+
+    .slider-track {
+      display: flex !important;
+      width: 300% !important; /* Lebar 3x lipat menyamping */
+      height: 100%;
+      animation: slideLeft 9s infinite;
+    }
+
+    .slider-track img {
+      width: 33.333% !important;
+      height: 100% !important;
+      object-fit: cover;
+      flex-shrink: 0 !important;
+    }
+
+    @keyframes slideLeft {
+      0%   { transform: translateX(0); }
+      28%  { transform: translateX(0); }
+      33%  { transform: translateX(-33.333%); }
+      61%  { transform: translateX(-33.333%); }
+      66%  { transform: translateX(-66.666%); }
+      94%  { transform: translateX(-66.666%); }
+      100% { transform: translateX(0); }
     }
 
     /* Visitor Counter */
@@ -202,57 +239,7 @@
     @media (max-width: 800px) {
       .layout-grid {
         grid-template-columns: 1fr;
-    }
-      
-      /* Container Slideshow */
-.slider-container {
-  position: relative;
-  width: 100%;
-  height: 250px; /* Atur tinggi slider sesuai keinginan */
-  border-radius: 8px;
-  overflow: hidden;
-  border: 2px dashed var(--primary-blue);
-  background-color: #ffffff;
-  margin-top: 5px;
-}
-
-/* Container Utama Slider */
-.slider-container {
-  position: relative;
-  width: 100%;
-  height: 250px; /* Tinggi kotak slide */
-  border-radius: 8px;
-  overflow: hidden; /* Sembunyikan foto yang diluar kotak */
-  border: 2px dashed var(--primary-blue);
-  background-color: #ffffff;
-  margin-top: 5px;
-}
-
-/* Track Pembungkus Foto (Bergeser ke Kiri) */
-.slider-track {
-  display: flex;
-  width: 300%; /* Lebar total 3 foto (100% x 3) */
-  height: 100%;
-  animation: slideLeft 12s infinite; /* Bergeser otomatis setiap 12 detik */
-}
-
-/* Setiap Foto di Dalam Slide */
-.slider-track img {
-  width: 33.333%; /* Tiap foto mengambil 1/3 dari total lebar track */
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Animasi Pergeseran ke Kiri */
-@keyframes slideLeft {
-  0%   { transform: translateX(0); }
-  25%  { transform: translateX(0); }        /* Foto 1 diam */
-  33%  { transform: translateX(-33.333%); } /* Geser ke Foto 2 */
-  58%  { transform: translateX(-33.333%); } /* Foto 2 diam */
-  66%  { transform: translateX(-66.666%); } /* Geser ke Foto 3 */
-  91%  { transform: translateX(-66.666%); } /* Foto 3 diam */
-  100% { transform: translateX(0); }        /* Kembali ke Foto 1 */
-}
+      }
     }
   </style>
 </head>
@@ -276,16 +263,16 @@
       <div class="col-left">
         
         <!-- Foto & GIF Box -->
-          <div class="box">
-            <div class="photo-frame">
-              <img src="f1.jpg" alt="Foto Tsukii dan Snorlax">
+        <div class="box">
+          <div class="photo-frame">
+            <img src="f1.jpg" alt="Foto Tsukii dan Snorlax">
           </div>
           <div class="gif-group">
             <img src="1g.gif" alt="GIF 1">
             <img src="2g.gif" alt="GIF 2">
             <img src="3g.gif" alt="GIF 3">
           </div>
-        </div> <!-- Penutup box foto & GIF -->
+        </div>
 
         <!-- Site Guide / Navigasi -->
         <div class="box">
@@ -312,17 +299,17 @@
       <!-- ================= KOLOM TENGAH ================= -->
       <div class="col-center">
 
-        <!-- Slide Fotoku -->
-   <div class="box">
-  <div class="box-title">My Photo</div>
-  <div class="slider-container">
-    <div class="slider-track">
-      <img src="foto1.png" alt="Foto 1">
-      <img src="foto2.png" alt="Foto 2">
-      <img src="foto3.png" alt="Foto 3">
-    </div>
-  </div>
-</div>
+        <!-- Slide Fotoku (Slider Horizontal) -->
+        <div class="box">
+          <div class="box-title">My Photo</div>
+          <div class="slider-container">
+            <div class="slider-track">
+              <img src="foto1.png" alt="Foto 1">
+              <img src="foto2.png" alt="Foto 2">
+              <img src="foto3.png" alt="Foto 3">
+            </div>
+          </div>
+        </div>
 
         <!-- Slide Portfolio -->
         <div class="box">
