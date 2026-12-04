@@ -6,7 +6,7 @@
   <title>TSUKII - KAWAII WEB MAKER</title>
   <link rel="icon" type="image/png" href="web.png">
   <!-- Supabase JS CDN -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <style>
     html {
@@ -87,12 +87,12 @@
       transition: all 0.3s ease;
     }
 
-.box-title {
-      font-family: 'MatchaSquishy', sans-serif; /* Terapkan font Matcha Squishy */
+    .box-title {
+      font-family: 'MatchaSquishy', sans-serif;
       background-color: var(--peach-accent);
       color: #ffffff;
       font-weight: bold;
-      font-size: 16px; /* Sedikit diperbesar agar font imutnya makin kelihatan */
+      font-size: 16px;
       letter-spacing: 0.5px;
       padding: 5px 10px;
       border-radius: 6px;
@@ -322,15 +322,13 @@
           </div>
         </div>
 
-<!-- Showcase Portfolio Card (Preview + Link) -->
+        <!-- Showcase Portfolio Card (Preview + Link) -->
         <div class="box" style="padding: 12px;">
           <div class="box-title">Portfolio</div>
           
           <div style="display: flex; gap: 12px; align-items: center; background: #ffffff; border: 2px dashed var(--primary-blue); border-radius: 8px; padding: 10px;">
-            <!-- Gambar Screenshot Web Kamu -->
             <img src="port1.png" alt="Tsukii Portfolio Preview" style="width: 55%; height: 180px; object-fit: cover; border-radius: 6px; border: 1px solid var(--soft-blue);">
             
-            <!-- Deskripsi & Tombol Kunjungi Web -->
             <div style="width: 45%; display: flex; flex-direction: column; justify-content: center; gap: 8px;">
               <h3 style="font-family: 'MatchaSquishy', sans-serif; font-size: 20px; color: var(--primary-blue); margin: 0;">Tsukii Website ✨</h3>
               <p style="font-size: 11px; line-height: 1.4; color: var(--dark-text); margin: 0;">
@@ -343,11 +341,10 @@
           </div>
         </div>
 
-<!-- Kolom Komentar / Guestbook -->
+        <!-- Kolom Komentar / Guestbook -->
         <div class="box" id="testimony">
           <div class="box-title">Leave a Comment</div>
           
-          <!-- Form Input Komentar -->
           <form id="comment-form" onsubmit="submitComment(event)" style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px dashed var(--primary-blue); margin-bottom: 15px;">
             <div style="margin-bottom: 8px;">
               <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Nama / Nickname:</label>
@@ -378,17 +375,7 @@
             </button>
           </form>
 
-          <!-- Tempat Komentar Yang Berhasil Dikirung Tampil di Sini -->
-          <div id="comments-list" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
-            <!-- Komentar Bawaan / Contoh -->
-            <div style="background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid var(--soft-blue); font-size: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <b style="color: var(--primary-blue);">Snorlax Fan 🐻</b>
-                <span style="font-size: 10px;">⭐⭐⭐⭐⭐</span>
-              </div>
-              <p style="margin: 0; color: var(--dark-text); font-size: 11px;">Webnya lucu banget! Warna pastelnya pas dan musiknya enak didengar 💖</p>
-            </div>
-          </div>
+          <div id="comments-list" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
         </div>
 
       </div>
@@ -434,8 +421,8 @@
     </div>
   </div>
 
-<script>
-    // 1. Inisialisasi Supabase
+  <script>
+    // 1. Inisialisasi Supabase (Menggunakan Anon Key yang tepat dengan 00px)
     const SUPABASE_URL = 'https://mjkgspeknwourpmgstku.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_3UcEdrGV9Al9wEeeOOpxIw_JTHuUOTW';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -457,7 +444,7 @@
 
     async function fetchComments() {
       const list = document.getElementById('comments-list');
-      list.innerHTML = ''; // bersihkan list
+      list.innerHTML = '';
 
       const { data, error } = await supabaseClient
         .from('comments')
@@ -488,7 +475,6 @@
       return div;
     }
 
-    // Ampuh cegah XSS
     function escapeHtml(text) {
       const div = document.createElement('div');
       div.innerText = text;
@@ -514,7 +500,7 @@
       } else {
         document.getElementById('comment-form').reset();
         alert("Terima kasih! Komentar kamu berhasil dikirim ✨");
-        fetchComments(); // Reload komentar terbaru
+        fetchComments();
       }
     }
   </script>
