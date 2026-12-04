@@ -6,6 +6,11 @@
   <title>TSUKII - KAWAII WEB MAKER</title>
   
   <style>
+    /* Transisi Halus Saat Layar Bergeser */
+    html {
+      scroll-behavior: smooth;
+    }
+
     /* Daftarkan Font Kustom */
     @font-face {
       font-family: 'MatchaSquishy';
@@ -20,7 +25,7 @@
       --dark-text: #2c3e50;
     }
 
-    /* Perbaikan selektor bintang (*) */
+    /* Selektor bintang (*) universal */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -83,6 +88,7 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 15px;
+      transition: all 0.3s ease;
     }
 
     .box-title {
@@ -175,18 +181,17 @@
       margin-top: 5px;
     }
 
-    /* ================= CSS SLIDER FOTOKU (DIKELUARKAN DARI MEDIA QUERY) ================= */
-/* Container Utama (Garis Kotak Slider) */
+    /* CSS SLIDER FOTOKU */
     .slider-container {
       position: relative;
       width: 100%;
-      aspect-ratio: 750 / 300; /* <--- Ini rahasianya! Menyesuaikan rasio foto 750x300px */
-      height: auto; /* Biarkan tinggi menyesuaikan otomatis */
+      aspect-ratio: 750 / 300;
+      height: auto;
       border-radius: 8px;
       overflow: hidden;
       border: 2px dashed var(--primary-blue);
       background-color: transparent;
-      margin-top: 5px;
+      margin-top: 0;
     }
 
     .slider-track {
@@ -199,195 +204,15 @@
     .slider-track img {
       width: 33.333% !important;
       height: 100% !important;
-      object-fit: cover; /* Foto memenuhi kotak secara pas dan presisi */
+      object-fit: cover;
       flex-shrink: 0 !important;
     }
 
-    /* Pembagian animasi: foto 1, 2, dan 3 masing-masing diam ~10 detik */
     @keyframes slideLeft {
       0%   { transform: translateX(0); }
-      30%  { transform: translateX(0); }         /* Foto 1 diam selama 9-10 detik */
-      33.33% { transform: translateX(-33.333%); } /* Geser mulus ke Foto 2 */
-      63.33% { transform: translateX(-33.333%); } /* Foto 2 diam selama 9-10 detik */
-      66.66% { transform: translateX(-66.666%); } /* Geser mulus ke Foto 3 */
-      96.66% { transform: translateX(-66.666%); } /* Foto 3 diam selama 9-10 detik */
-      100% { transform: translateX(0); }         /* Kembali ke Foto 1 */
-    }
-
-    /* Visitor Counter */
-    .visitor-count {
-      text-align: center;
-      font-size: 18px;
-      font-weight: bold;
-      color: var(--primary-blue);
-      background: #ffffff;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid var(--soft-blue);
-      margin-top: 5px;
-    }
-
-    /* Kalender Mini */
-    .calendar-mock {
-      width: 100%;
-      text-align: center;
-      font-size: 12px;
-      background-color: #ffffff;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid var(--soft-blue);
-    }
-
-    /* Responsif untuk Layar HP */
-    @media (max-width: 800px) {
-      .layout-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="website-container">
-
-    <!-- Header Banner -->
-    <header>
-      <h1>TSUKII - LOVE SNORLAX /ᐠ - ˕ -マ</h1>
-      <p>
-        Welcome to my online portfolio!<br>
-        I'm Tsukii, a creator of kawaii websites!
-      </p>
-    </header>
-
-    <!-- Main Layout 3 Kolom -->
-    <div class="layout-grid">
-
-      <!-- ================= KOLOM KIRI ================= -->
-      <div class="col-left">
-        
-        <!-- Foto & GIF Box -->
-        <div class="box">
-          <div class="photo-frame">
-            <img src="f1.jpg" alt="Foto Tsukii dan Snorlax">
-          </div>
-          <div class="gif-group">
-            <img src="1g.gif" alt="GIF 1">
-            <img src="2g.gif" alt="GIF 2">
-            <img src="3g.gif" alt="GIF 3">
-          </div>
-        </div>
-
-        <!-- Site Guide / Navigasi -->
-        <div class="box">
-          <div class="box-title">Site Guide</div>
-          <ul class="nav-menu">
-            <li><a href="#about">⭐ About</a></li>
-            <li><a href="#testimony">🎐 Testimonials</a></li>
-            <li><a href="#socials">✨ Other Social Media</a></li>
-          </ul>
-        </div>
-
-        <!-- Music Player -->
-        <div class="box audio-box">
-          <div class="box-title">Music</div>
-          <p style="font-size: 11px;">Click here to play music! ⋆˚࿔ ♫ ⋆˚࿔</p>
-          <audio controls loop>
-            <source src="lofi.mp3" type="audio/mpeg">
-            Your browser does not support audio.
-          </audio>
-        </div>
-
-      </div>
-
-      <!-- ================= KOLOM TENGAH ================= -->
-      <div class="col-center">
-
-        <!-- Slide Fotoku (Slider Horizontal) -->
-        <div class="box">
-          <div class="slider-container">
-            <div class="slider-track">
-              <img src="foto1.png" alt="Foto 1">
-              <img src="foto2.png" alt="Foto 2">
-              <img src="foto3.png" alt="Foto 3">
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide Portfolio -->
-        <div class="box">
-          <div class="box-title">Portfolio</div>
-          <div class="slide-box">
-            <span>[ Slide Portfolio Ku ]</span>
-          </div>
-        </div>
-
-        <!-- Slide Testimoni -->
-        <div class="box" id="testimony">
-          <div class="box-title">Testimonials</div>
-          <div class="slide-box">
-            <span>[ Slide Testimoni ]</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ================= KOLOM KANAN ================= -->
-      <div class="col-right">
-
-        <!-- About Me -->
-        <div class="box" id="about">
-          <div class="box-title">About</div>
-          <p style="font-size: 12px; line-height: 1.5; margin-bottom: 8px;">
-            Hi, my name is Tsukii. I’m a beginner who creates cute websites as a hobby.<br>
-            You can check out the websites I’ve made in my portfolio slideshow! 
-          </p>
-        </div>
-
-        <!-- Social Media Links -->
-        <div class="box" id="socials">
-          <div class="box-title">Social Media</div>
-          <ul class="nav-menu">
-            <li><a href="#" target="_blank">Instagram</a></li>
-            <li><a href="#" target="_blank">Telegram</a></li>
-            <li><a href="#" target="_blank">TikTok</a></li>
-          </ul>
-        </div>
-
-        <!-- Visitor Counter -->
-        <div class="box">
-          <div class="box-title">Visitor</div>
-          <div class="visitor-count" style="text-align: center; padding: 5px 0;">
-            <img src="https://count.getloli.com/@qizuua?theme=normal-1&padding=5&offset=0&align=center&scale=1.0&pixelated=1&darkmode=auto" alt="Visitor Counter" style="max-width: 100%;">
-          </div>
-        </div>
-
-        <!-- Kalender Tahunan Otomatis -->
-        <div class="box">
-          <div class="box-title">Date</div>
-          <div class="calendar-mock" id="auto-calendar"></div>
-        </div>
-
-        <!-- Hiasan/Icons -->
-        <div class="box" style="padding: 0; overflow: hidden; border-radius: 10px;">
-          <img src="head.jpg" alt="Header Icon" style="width: 100%; display: block;">
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-
-  <script>
-    // Script kalender
-    const today = new Date();
-    const options = { month: 'long', year: 'numeric' };
-    const currentMonthYear = today.toLocaleDateString('id-ID', options);
-
-    document.getElementById('auto-calendar').innerHTML = `
-      <b>${currentMonthYear}</b>
-      <p style="margin-top: 4px; font-size: 11px; color: #666;">📅 Today: ${today.getDate()} ${currentMonthYear}</p>
-    `;
-  </script>
-
-</body>
-</html>
+      30%  { transform: translateX(0); }
+      33.33% { transform: translateX(-33.333%); }
+      63.33% { transform: translateX(-33.333%); }
+      66.66% { transform: translateX(-66.666%); }
+      96.66% { transform: translateX(-66.666%); }
+      100% { transform:
