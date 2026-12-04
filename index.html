@@ -26,6 +26,7 @@
       --dark-text: #2c3e50;
     }
 
+    /* Perbaikan selektor bintang (*) */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -422,10 +423,11 @@
   </div>
 
   <script>
-    // 1. Inisialisasi Supabase (Menggunakan Anon Key yang tepat dengan 00px)
+    // 1. Inisialisasi Supabase (Menggunakan sintaks global window yang aman)
     const SUPABASE_URL = 'https://mjkgspeknwourpmgstku.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1qa2dzcGVrbndvdXJwbWdzdGt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTQwNjYsImV4cCI6MjExMTk3MDA2Nn0.HzXpC9gX2Fn1WgESXU6jQ9t6vSDusTimlhhSqcniuRI';
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    
+    const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     // 2. Script Kalender Otomatis
     const today = new Date();
@@ -443,6 +445,8 @@
     });
 
     async function fetchComments() {
+      if (!supabaseClient) return;
+
       const list = document.getElementById('comments-list');
       list.innerHTML = '';
 
@@ -484,6 +488,10 @@
     // 4. Kirim komentar baru ke Supabase
     async function submitComment(e) {
       e.preventDefault();
+      if (!supabaseClient) {
+        alert("Koneksi Supabase belum siap!");
+        return;
+      }
       
       const name = document.getElementById('c-name').value;
       const email = document.getElementById('c-email').value;
