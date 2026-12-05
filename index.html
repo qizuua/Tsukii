@@ -114,20 +114,21 @@
       display: block;
     }
 
-    .gif-group {
-      display: flex;
-      flex-direction: row; /* Berjejer ke samping */
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 15px;
-    }
+/* Styling GIF Blinkies di Antara Header & 3 Kolom */
+.gif-group {
+  display: flex;
+  justify-content: center; /* Meratakan GIF ke tengah */
+  align-items: center;
+  gap: 0px;               /* Jarak antar GIF */
+  margin-top: 15px;        /* Jarak dari header biru di atasnya */
+  margin-bottom: 15px;     /* Jarak ke 3 kolom di bawahnya */
+}
 
-    .gif-group img {
-      height: 40px; /* Atur tinggi GIF agar pas dan rapi di banner */
-      width: auto;
-      display: block;
-    }
+.gif-group img {
+  height: 24px;            /* Ukuran tinggi GIF biar rapi */
+  width: auto;
+  display: block;
+}
 
     .nav-menu {
       list-style: none;
@@ -270,13 +271,13 @@
       <p>
         Welcome to my online portfolio! I'm Tsukii, a creator of kawaii websites!
       </p>
+    <header>
       
 <div class="gif-group">
         <img src="1g.gif" alt="GIF 1">
         <img src="2g.gif" alt="GIF 2">
         <img src="3g.gif" alt="GIF 3">
       </div>
-    </header>
 
     <!-- Main Layout 3 Kolom -->
     <div class="layout-grid">
