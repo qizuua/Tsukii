@@ -345,17 +345,12 @@
 
         <!-- Kolom Komentar / Guestbook -->
         <div class="box" id="testimony">
-          <div class="box-title">Leave a Comment</div>
+          <div class="box-title">What they said</div>
           
           <form id="comment-form" onsubmit="submitComment(event)" style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px dashed var(--primary-blue); margin-bottom: 15px;">
             <div style="margin-bottom: 8px;">
-              <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Nama / Nickname:</label>
-              <input type="text" id="c-name" required placeholder="Nama kamu..." style="width: 100%; padding: 6px; border: 1px solid var(--soft-blue); border-radius: 4px; font-size: 12px; box-sizing: border-box; margin-top: 3px;">
-            </div>
-
-            <div style="margin-bottom: 8px;">
-              <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Email (Privat & Tidak Dipublikasi):</label>
-              <input type="email" id="c-email" required placeholder="email@domain.com" style="width: 100%; padding: 6px; border: 1px solid var(--soft-blue); border-radius: 4px; font-size: 12px; box-sizing: border-box; margin-top: 3px;">
+              <label style="font-size: 11px; font-weight: bold; color: var(--primary-blue);">Name:</label>
+              <input type="text" id="c-name" required placeholder="Your name..." style="width: 100%; padding: 6px; border: 1px solid var(--soft-blue); border-radius: 4px; font-size: 12px; box-sizing: border-box; margin-top: 3px;">
             </div>
 
             <div style="margin-bottom: 8px;">
@@ -496,13 +491,12 @@
       }
       
       const name = document.getElementById('c-name').value;
-      const email = document.getElementById('c-email').value;
       const rating = document.getElementById('c-rating').value;
       const message = document.getElementById('c-message').value;
 
       const { error } = await supabaseClient
         .from('comments')
-        .insert([{ name, email, rating, message }]);
+        .insert([{ name, rating, message }]);
 
       if (error) {
         alert("Gagal mengirim komentar. Coba lagi nanti ya!");
