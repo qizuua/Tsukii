@@ -117,16 +117,16 @@
 
     .gif-group {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: center;
-      margin-top: 10px;
+      flex-direction: row; /* Berjejer ke samping */
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
     }
 
     .gif-group img {
-      width: 100%;
-      max-width: 200px;
-      height: auto;
+      height: 40px; /* Atur tinggi GIF agar pas dan rapi di banner */
+      width: auto;
       display: block;
     }
 
@@ -269,24 +269,26 @@
     <header>
       <h1>TSUKII - LOVE SNORLAX /ᐠ - ˕ -マ</h1>
       <p>
-        Welcome to my online portfolio!<br>
-        I'm Tsukii, a creator of kawaii websites!
+        Welcome to my online portfolio! I'm Tsukii, a creator of kawaii websites!
       </p>
+      
+<div class="gif-group">
+        <img src="1g.gif" alt="GIF 1">
+        <img src="2g.gif" alt="GIF 2">
+        <img src="3g.gif" alt="GIF 3">
+      </div>
     </header>
 
+    <!-- Main Layout 3 Kolom -->
     <div class="layout-grid">
 
-      <!-- KOLOM KIRI -->
+      <!-- ================= KOLOM KIRI ================= -->
       <div class="col-left">
         
+        <!-- Box Foto (GIF sudah dilepas dari sini) -->
         <div class="box">
           <div class="photo-frame">
             <img src="f1.jpg" alt="Foto Tsukii dan Snorlax">
-          </div>
-          <div class="gif-group">
-            <img src="1g.gif" alt="GIF 1">
-            <img src="2g.gif" alt="GIF 2">
-            <img src="3g.gif" alt="GIF 3">
           </div>
         </div>
 
